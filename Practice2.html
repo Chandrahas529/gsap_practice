@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animations</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap"
+        rel="stylesheet">
+</head>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    body {
+        height: 100vh;
+        width: 100%;
+        font-family: "Rubik", sans-serif;
+        overflow-x: hidden;
+    }
+
+    .loader{
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100%;
+        width: 100%;
+        background: #000;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 111;
+    }
+    .brand {
+        font-size: 26vh;
+        color: #fff;
+        font-family: "Rubik", sans-serif;
+        font-weight: 500;
+        text-transform: uppercase;
+        overflow: hidden;
+    }
+
+    .letter{
+        color: #fff;
+        display: inline-block;
+    }
+    nav {
+        height: 50px;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 1em;
+        font-size: 28px;
+        font-family: "Rubik", sans-serif;
+        border-bottom: 1px solid #ebe8e8;
+    }
+
+    .menus {
+        display: flex;
+        flex-direction: row;
+        gap: 1em;
+        font-size: 22px;
+    }
+
+    .menus a {
+        text-decoration: none;
+        color: #000;
+    }
+
+    .sec1 {
+        height: calc(100% - 50px);
+        width: 100%;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 2em;
+        padding: 2em;
+    }
+
+    .sec1-lft {
+        font-size: 8vw;
+        width: 50%;
+        word-wrap: break-word;
+        overflow: hidden;
+    }
+
+    .sec1-rgt {
+        width: 50%;
+        display: flex;
+        justify-content: center;
+    }
+
+    .sec1-rgt-img {
+        height: 400px;
+        width: 250px;
+        background: url(cat.jpeg);
+        background-size: cover;
+        border-radius: 10px;
+        transform-origin: left;
+    }
+
+    .letter-2 {
+        display: inline-block;
+    }
+
+    .sec2 {
+        height: 100%;
+        width: fit-content;
+        background: #000;
+        color: white;
+        display: flex;
+        align-items: center;
+        text-wrap: nowrap;
+        font-size: 30vh;
+        padding: 20px;
+    }
+
+    .sec3 {
+        height: 100%;
+        width: fit-content;
+        background: #000;
+        color: white;
+        display: flex;
+        align-items: center;
+    }
+
+    .img-list {
+        display: flex;
+        gap: 6em;
+        flex-direction: row;
+        margin: 0 2em;
+    }
+
+    .images {
+        height: 400px;
+        width: 250px;
+        border-radius: 9px;
+    }
+
+    .images:nth-child(1) {
+        background: url("img1.png");
+        background-size: cover;
+    }
+
+    .images:nth-child(2) {
+        background: url("img2.png");
+        background-size: cover;
+    }
+
+    .images:nth-child(3) {
+        background: url("img3.png");
+        background-size: cover;
+    }
+
+    .images:nth-child(4) {
+        background: url("img4.png");
+        background-size: cover;
+    }
+
+    .images:nth-child(5) {
+        background: url("img5.png");
+        background-size: cover;
+    }
+
+    .images:nth-child(6) {
+        background: url("img6.png");
+        background-size: cover;
+    }
+
+    .images:nth-child(7) {
+        background: url("img7.png");
+        background-size: cover;
+    }
+
+    .images:nth-child(8) {
+        background: url("img8.png");
+        background-size: cover;
+    }
+    .sec4{
+        height: 100vh;
+        width: 100vw;
+        background: #fff;
+        display: flex;
+        align-items:center;
+        justify-content: center;
+        overflow: hidden;
+        position: relative;
+    }
+    .sec4 video{
+        height: fit-content;
+        width: 100vw;
+    }
+    .title{
+        font-size: 20vw;
+        position: absolute;
+        color: transparent;
+        -webkit-text-stroke-width: 3px;
+        -webkit-text-stroke-color: white;
+    }
+    .content{
+        position: absolute;
+        height:100%;
+        width: 100%;
+        background: #fff;
+        overflow: hidden;
+    }
+    .ctn{
+        display: flex;
+        flex-direction: column;
+        gap: 2em;
+        padding: 1em;
+    }
+    .imgs{
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+    .about{
+        font-size: 35px;
+        max-width: 350px;
+    }
+    .beaches{
+        height: 250px;
+    }
+    .imgs:nth-child(1){
+        float: right;
+    }
+    .imgs:nth-child(3){
+        float: right;
+    }
+    .sec5{
+        height: fit-content;
+        width: 100%;
+        background: #fff;
+        display: flex;
+        flex-direction: column;
+        gap: 2em;
+        padding: 1em;
+    }
+    .sec6{
+        height: 100vh;
+        width: 100%;
+        overflow: hidden;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1px;
+        position: relative;
+    }
+    .sm-box{
+        background: yellowgreen;
+        height: 20px;
+        width: 20px;
+    }
+    .ribbon{
+        transform: rotate(6deg);
+        position: absolute;
+        top: 30%;
+        background: black;
+        color: white;
+        font-size: 3em;
+        font-family: cursive;
+        width: fit-content;
+        padding: 0px 8em;
+        z-index: 1;
+        min-inline-size: max-content;
+    }
+    .sec7{
+        height: 100vh;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #76ff76;
+    }
+    .ctn7{
+        height: 400px;
+        width: 250px;
+        background: #efefef;
+        overflow: hidden;
+    }
+    .colorbgs{
+        height: 100%;
+        width: 100%;
+    }
+    .bg-1{
+        height: 400px;
+        width: 100%;
+        background: #f48f8f;
+    }
+    .bg-2{
+        height: 400px;
+        width: 100%;
+        background: #76ff76;
+    }
+    .bg-3{
+        height: 400px;
+        width: 100%;
+        background: #9999f4;
+    }
+</style>
+
+<body id="smooth-scroll">
+    <div class="loader">
+        <div class="brand">Chandrahas</div>
+    </div>
+    <nav>
+        <div class="left">Logo</div>
+        <div class="brands">Chandrahas</div>
+        <div class="menus">
+            <a href="#">Info</a>
+            <a href="#">Portfolio</a>
+            <a href="#">Contact us</a>
+        </div>
+    </nav>
+    <div class="sec1">
+        <div class="sec1-lft">Explore the best one</div>
+        <div class="sec1-rgt">
+            <div class="sec1-rgt-img"></div>
+        </div>
+    </div>
+    <div class="sec2">
+        <div class="txt">Lorem, ipsum dolor sit amet consectetur.</div>
+    </div>
+    <div class="sec3">
+        <div class="img-list">
+            <div class="images"></div>
+            <div class="images"></div>
+            <div class="images"></div>
+            <div class="images"></div>
+            <div class="images"></div>
+            <div class="images"></div>
+            <div class="images"></div>
+            <div class="images"></div>
+        </div>
+    </div>
+    <div class="sec4">
+        <video class="video" src="in-y2mate.com - Tropical Video Background  No Ads_720pFH.mp4" loop autoplay muted>
+        </video>
+        <div class="title">Beach</div>
+        <div class="content">
+            <div class="ctn">
+                <div class="imgs"><div class="about">Lorem ipsum dolor sit amet consectetur.</div><img src="Beach1.png" alt="" class="beaches"></div>
+                <div class="imgs"><img src="Beach2.png" alt="" class="beaches"><div class="about">Lorem ipsum dolor sit amet consectetur.</div></div>
+            </div>
+        </div>
+    </div>
+    <div class="sec5">
+        <div class="imgs"><div class="about">Lorem ipsum dolor sit amet consectetur.</div><img src="Beach3.png" alt="" class="beaches b1"></div>
+        <div class="imgs"><img src="Beach4.png" alt="" class="beaches b2"><div class="about">Lorem ipsum dolor sit amet consectetur.</div></div>
+        <div class="imgs"><div class="about">Lorem ipsum dolor sit amet consectetur.</div><img src="Beach5.png" alt="" class="beaches b1"></div>
+    </div>
+    <div class="sec6">
+        <div class="ribbon">
+            <div class="moving">
+                Lorem ipsum dolor sit amet consectetur adipisicing elit. Fugiat exercitationem quidem magni commodi autem dolore dicta, sequi molestias asperiores corrupti.
+            </div>
+        </div>
+    </div>
+    <div class="sec7">
+        <div class="ctn7">
+            <div class="colorbgs">
+                <div class="bg-1"></div>
+                <div class="bg-2"></div>
+                <div class="bg-3"></div>
+            </div>
+        </div>
+    </div>
+</body>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"
+    integrity="sha512-16esztaSRplJROstbIIdwX3N97V1+pZvV33ABoG1H2OyTttBxEGkTsoIVsiP1iaTtM8b3+hu2kB6pQ4Clr5yug=="
+    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"
+    integrity="sha512-Ic9xkERjyZ1xgJ5svx3y0u3xrvfT/uPkV99LBwe68xjy/mGtO+4eURHZBW2xW4SZbFrF1Tf090XqB+EVgXnVjw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer"></script>   
+<script>
+    // window.addEventListener('resize',()=>{
+    //     location.reload()
+    // })
+    let width = window.innerWidth;
+    let brand = document.querySelector('.brand');
+    let listWidth = document.querySelector('.img-list').offsetWidth;
+    let calc = -(listWidth - width + 100);
+    document.querySelector('.img-list').style.transform = `translateX(${calc}px)`;
+    brand.innerHTML = brand.textContent.replace(/./g, "<span class='letter'>$&</span>");
+    const tm = gsap.timeline();
+    tm.from('.letter',{
+        translateY:-400,
+        stagger:0.1,
+        ease:"power4.inOut",
+        duration:1
+    })
+    tm.to('.letter',{
+        opacity:0,
+        duration:1
+    })
+    tm.to('.loader',{
+        scale:.4,
+        duration:.5
+    })
+    tm.to('.loader',{
+        scale:0,
+        duration:.3
+    })
+    let Explore = document.querySelector('.sec1-lft');
+    Explore.innerHTML = Explore.textContent.replace(/./g, function (character) {
+        if (character === ' ') {
+            return "<span class='letter-2'>&nbsp;</span>";
+        }
+        return "<span class='letter-2'>" + character + "</span>";
+    });;
+    tm.from('.letter-2', {
+        rotateY: '90deg',
+        stagger: .02,
+        duration: .8,
+        ease: "power4.inOut"
+    },3.5)
+    tm.from('.sec1-rgt-img', {
+        x: 100,
+        duration: 1,
+        ease: "power3.inOut",
+        opacity:0,
+    },3.5)
+    let sec2 = document.querySelector('.sec2').offsetWidth;
+    let widt = -(sec2 - width);
+    gsap.to('.sec2', {
+        translateX: widt,
+        ease: "power4.inOut",
+        scrollTrigger: {
+            start: "top 0",
+            end: "bottom -200%",
+            trigger: '.sec2',
+            scroller: "body",
+            scrub: true,
+            pin: true
+        }
+    })
+    gsap.to('.img-list', {
+        translateX: "0",
+        ease: "power4.inOut",
+        scrollTrigger: {
+            start: "top 0",
+            end: "bottom 0",
+            trigger: '.sec3',
+            scroller: "body",
+            scrub: true,
+            pin: true,
+        }
+    })
+    gsap.to('.sec3', {
+        background: "white",
+        ease: "power4.inOut",
+        scrollTrigger: {
+            start: "top 0",
+            end: "bottom 0",
+            scroller: "body",
+            scrub: true,
+            trigger: '.sec3'
+        }
+    })
+    gsap.from('.video',{
+        width:'50%',
+        ease:"power3.inOut",
+        scrollTrigger:{
+            scroller:"body",
+            start:"top -40%",
+            end:"bottom 0%",
+            trigger:".sec3",
+            scrub:true,
+        }
+    })
+    gsap.to(".title",{
+        color:"white",
+        opacity:.5,
+        webkitTextStrokeWidth:0,
+        scrollTrigger:{
+            scroller:"body",
+            start:"top -60%",
+            end:"bottom 0%",
+            trigger:".sec3",
+            scrub:true,
+        }
+    })
+    gsap.from('.content',{
+        height:0,
+        width:0,
+        borderRadius:"50%",
+        scrollTrigger:{
+            scroller:"body",
+            start:"top 0%",
+            end:"bottom 10%",
+            trigger:".sec4",
+            scrub:true,
+            pin:true,
+        }
+    })
+    const b1 = gsap.utils.toArray(".b1");
+    b1.forEach(box =>{
+        gsap.from(box,{
+        opacity:0.3,
+        x:-100,
+        stagger:0.3,
+        scrollTrigger:{
+            scroller:"body",
+            start:"top 70%",
+            end:"bottom 0",
+            trigger:box,
+        }
+    })
+    })
+    gsap.from(".b2",{
+        opacity:0.3,
+        x:100,
+        scrollTrigger:{
+            scroller:"body",
+            start:"top 70%",
+            end:"bottom 0",
+            trigger:".b2",
+        }
+    })
+    let sec6 = document.getElementsByClassName("sec6")[0];
+    let bx = "";
+    for(let i=1;i<=3000;i++){
+        bx += "<span class='sm-box'></span>";
+    }
+    sec6.innerHTML += bx;
+    let boxes = document.querySelectorAll(".sm-box");
+
+    boxes.forEach((box) => {
+        box.addEventListener("mouseenter", () => {
+            gsap.to(box, {
+                scale: 0.1,
+                borderRadius:"50%",
+                duration: .4
+            });
+        });
+    });
+    boxes.forEach((box) => {
+        box.addEventListener("mouseleave", () => {
+            gsap.to(box, {
+                scale: 1,
+                borderRadius:"0%",
+                duration: 5
+            });
+        });
+    });
+    gsap.to(".moving",{
+        x:"-100%",
+        scrollTrigger:{
+            scrub:true,
+            scroller:"body",
+            trigger:".sec6",
+            start:"top 70%",
+            end:"bottom 0"
+        }
+    })
+    let lt = gsap.timeline({
+        scrollTrigger: {
+            trigger: ".sec7",
+            start: "top 0%",
+            end: "bottom -100%",
+            scrub:true,
+            pin: true, // Pinning the section
+        },
+    });
+
+    // First animation
+    lt.to(".colorbgs", {
+        y: "-100%",
+        ease: "power4.inOut",
+    });
+    lt.to(".sec7",{
+        background:"#9999f4"
+    },"<")
+
+    // Second animation
+    lt.to(".colorbgs", {
+        y: "-200%",
+        ease: "power4.inOut",
+    });
+    lt.to(".sec7",{
+        background:"#f48f8f"
+    },"<")
+
+</script>
+
+</html>
